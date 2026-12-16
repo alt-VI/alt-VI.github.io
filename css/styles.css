@@ -1845,6 +1845,16 @@ kbd {
   word-break: break-word;
 }
 
+.faq-panel a {
+  color: var(--amber);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.faq-panel a:hover {
+  color: var(--amber-bright);
+}
+
 /* Footer */
 
 .site-footer {
