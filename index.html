@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>alt:VI - GTA VI PC multiplayer platform and launcher</title>
+  <meta name="description" content="alt:VI is a Windows launcher and server stack for GTA VI: VODKA D3D12 compatibility, isolated SixM online profiles, and FiveM-compatible VI:MP servers.">
+  <meta name="theme-color" content="#0a0c10">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://alt-vi.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="alt:VI">
+  <meta property="og:title" content="alt:VI - GTA VI PC multiplayer platform">
+  <meta property="og:description" content="One launcher for the VODKA D3D12 core, SixM online profiles, and VI:MP dedicated servers. No game files shipped.">
+  <meta property="og:url" content="https://alt-vi.github.io/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%230a0c10'/%3E%3Cpath%20d='M14%2046%2025%2018h8l11%2028h-7l-2-6H23l-2%206Zm11-12h6l-3-9Z'%20fill='%23f59e0b'/%3E%3Cpath%20d='M46%2018h5v28h-5Z'%20fill='%2306b6d4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path>
+    </symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"></path>
+    </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 5.5v13l11-6.5Z"></path>
+    </symbol>
+    <symbol id="icon-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="7" rx="1.5"></rect><rect x="3" y="13" width="18" height="7" rx="1.5"></rect><path d="M7 7.5h.01M7 16.5h.01"></path>
+    </symbol>
+    <symbol id="icon-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="12" rx="1.5"></rect><path d="M8 20h8M12 16v4"></path>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="6"></circle><path d="m20 20-4.5-4.5"></path>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5v14M5 12h14"></path>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m5 12 4 4L19 6"></path>
+    </symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 4h6v6M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="#top" aria-label="alt:VI home">alt<span class="brand-colon">:</span>VI</a>
+      <span class="build-badge">v0.1.0-alpha</span>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="primary-nav" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#launcher">Launcher</a></li>
+          <li><a href="#quick-start">Quick Start</a></li>
+          <li><a href="#server-hosting">Server Hosting</a></li>
+          <li><a href="#requirements">Requirements</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm nav-cta" href="#download">Download launcher</a>
+        <a class="icon-btn" href="https://github.com/alt-VI" target="_blank" rel="noopener noreferrer" aria-label="alt:VI on GitHub">
+          <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">GTA VI PC multiplayer platform / Windows x64</p>
+          <h1>One launcher. <span class="text-amber">Native PC performance.</span> Community multiplayer for GTA VI.</h1>
+          <p class="hero-lede">alt:VI combines the VODKA D3D12 compatibility core, isolated SixM online profiles, and the VI:MP server stack behind one Windows launcher. Point it at your game build, fetch the runtimes, and join a server. It ships no game files and talks to no analytics endpoint.</p>
+
+          <div class="download-actions" id="download">
+            <a class="btn btn-primary download-btn" href="https://github.com/alt-VI/alt-VI.github.io/releases/latest/download/altVI-Setup-windows-x64.exe" aria-label="Download altVI-Setup-windows-x64.exe from GitHub Releases">
+              <span class="btn-kicker">Download installer</span>
+              <code>altVI-Setup-windows-x64.exe</code>
+            </a>
+            <a class="btn btn-secondary download-btn" href="https://github.com/alt-VI/alt-VI.github.io/releases/latest/download/altVI-portable-win64.zip" aria-label="Download altVI-portable-win64.zip from GitHub Releases">
+              <span class="btn-kicker">Portable build</span>
+              <code>altVI-portable-win64.zip</code>
+            </a>
+          </div>
+
+          <div class="hash-box">
+            <div class="hash-copy">
+              <span class="mono-label">Verify the download</span>
+              <code id="hash-command">Get-FileHash -Algorithm SHA256 .\altVI-Setup-windows-x64.exe</code>
+            </div>
+            <button class="copy-btn" type="button" data-copy-target="#hash-command">
+              <svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+              <span data-copy-label>Copy</span>
+            </button>
+          </div>
+          <p class="hash-hint">Compare the output with the SHA-256 on the release page before running the installer. The portable ZIP uses the same signature.</p>
+
+          <p class="hero-legal">Requires your own copy of GTA VI Xbox Series build 1.0.2.1. Contains no game files, assets, or proprietary SDKs.</p>
+
+          <ul class="hero-stats" aria-label="Platform facts">
+            <li><strong>3</strong><span>Upstream projects</span></li>
+            <li><strong>4</strong><span>Runtime backends</span></li>
+            <li><strong>1.0.2.1</strong><span>Game build</span></li>
+            <li><strong>0</strong><span>Game files shipped</span></li>
+          </ul>
+        </div>
+
+        <div class="launcher-wrap" id="launcher">
+          <div class="launcher" role="region" aria-label="Interactive alt:VI launcher preview">
+            <div class="launcher-titlebar">
+              <span class="launcher-logo" aria-hidden="true">VI</span>
+              <span class="launcher-title">alt:VI Launcher</span>
+              <span class="launcher-build">v0.1.0-alpha</span>
+              <div class="window-controls" aria-hidden="true">
+                <span>&minus;</span><span>&#9633;</span><span>&times;</span>
+              </div>
+            </div>
+
+            <div class="tabs-root" data-tabs>
+              <div class="launcher-tabs" role="tablist" aria-label="Launcher preview">
+                <button class="tab" type="button" role="tab" id="ltab-play" aria-selected="true" aria-controls="lpanel-play" tabindex="0">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg><span>Play &amp; Runtimes</span>
+                </button>
+                <button class="tab" type="button" role="tab" id="ltab-servers" aria-selected="false" aria-controls="lpanel-servers" tabindex="-1">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-server"></use></svg><span>Server Browser</span>
+                </button>
+                <button class="tab" type="button" role="tab" id="ltab-setup" aria-selected="false" aria-controls="lpanel-setup" tabindex="-1">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-monitor"></use></svg><span>PC Setup &amp; Diagnostics</span>
+                </button>
+              </div>
+
+              <div class="launcher-body">
+                <div class="launcher-panel" role="tabpanel" id="lpanel-play" aria-labelledby="ltab-play" tabindex="0">
+                  <div class="panel-head">
+                    <div>
+                      <span class="mono-label">Active profile</span>
+                      <strong class="panel-title">SixM Online <span class="dim">/ online-01</span></strong>
+                    </div>
+                    <span class="status status-ok"><span class="status-dot"></span>Ready</span>
+                  </div>
+
+                  <div class="runtime-block">
+                    <div class="block-head">
+                      <span class="mono-label">Runtime backend</span>
+                      <span class="block-hint">Select before launch</span>
+                    </div>
+                    <div class="runtime-grid" role="group" aria-label="Runtime backend">
+                      <button class="runtime is-active" type="button" data-runtime="VODKA" aria-pressed="true">
+                        <span class="runtime-top"><strong>VODKA</strong><span class="tag tag-amber">Ready</span></span>
+                        <span class="runtime-meta">D3D12 + DLSS 5</span>
+                      </button>
+                      <button class="runtime" type="button" data-runtime="larp" aria-pressed="false">
+                        <span class="runtime-top"><strong>larp</strong><span class="tag tag-neutral">Ready</span></span>
+                        <span class="runtime-meta">ASI wrapper</span>
+                      </button>
+                      <button class="runtime" type="button" data-runtime="VIctory" aria-pressed="false">
+                        <span class="runtime-top"><strong>VIctory</strong><span class="tag tag-cyan">Ready</span></span>
+                        <span class="runtime-meta">D3D12 low overhead</span>
+                      </button>
+                      <button class="runtime" type="button" data-runtime="Darner" aria-pressed="false">
+                        <span class="runtime-top"><strong>Darner</strong><span class="tag tag-muted">Experimental</span></span>
+                        <span class="runtime-meta">Vulkan bridge</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="settings-list">
+                    <div class="setting">
+                      <div><span class="setting-name">DLSS Frame Generation</span><span class="setting-note">Quality + MFG 2x</span></div>
+                      <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="switch-track"><span class="switch-thumb"></span></span>
+                        <span class="sr-only">Toggle DLSS Frame Generation</span>
+                      </label>
+                    </div>
+                    <div class="setting">
+                      <div><span class="setting-name">VI-Ultrawide</span><span class="setting-note">3440x1440 / 21:9</span></div>
+                      <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="switch-track"><span class="switch-thumb"></span></span>
+                        <span class="sr-only">Toggle VI-Ultrawide</span>
+                      </label>
+                    </div>
+                    <div class="setting">
+                      <div><span class="setting-name">HDR10</span><span class="setting-note">Calibrated / 1,000 nits</span></div>
+                      <span class="tag tag-amber">On</span>
+                    </div>
+                    <div class="setting">
+                      <div><span class="setting-name">Shader prewarm</span><span class="setting-note">12,408 pipelines cached</span></div>
+                      <span class="tag tag-neutral">Cached</span>
+                    </div>
+                  </div>
+
+                  <ul class="badge-row" aria-label="Loaded components">
+                    <li>D3D12 Agility SDK 1.620.2</li>
+                    <li>Streamline</li>
+                    <li>SDL3</li>
+                    <li>ViceHook</li>
+                  </ul>
+
+                  <button class="launch-btn" type="button" id="launch-button">
+                    <span class="launch-main">Launch Grand Theft Auto VI</span>
+                    <span class="launch-sub" id="launch-sub">VODKA &middot; build 1.0.2.1 &middot; saves isolated</span>
+                  </button>
+                  <p class="panel-status" id="launch-status" role="status" aria-live="polite"></p>
+                </div>
+                <div class="launcher-panel" role="tabpanel" id="lpanel-servers" aria-labelledby="ltab-servers" tabindex="0" hidden>
+                  <div class="panel-head">
+                    <div>
+                      <span class="mono-label">Community</span>
+                      <strong class="panel-title">Server browser <span class="dim">/ 5 online</span></strong>
+                    </div>
+                    <span class="status status-live"><span class="status-dot"></span>Live</span>
+                  </div>
+
+                  <div class="server-toolbar">
+                    <label class="search-field">
+                      <span class="sr-only">Search servers</span>
+                      <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+                      <input type="search" id="server-search" placeholder="Search by name or runtime" autocomplete="off">
+                    </label>
+                    <label class="select-field">
+                      <span class="sr-only">Filter by runtime</span>
+                      <select id="runtime-filter">
+                        <option value="">All runtimes</option>
+                        <option value="VODKA">VODKA</option>
+                        <option value="VIctory">VIctory</option>
+                        <option value="larp">larp</option>
+                        <option value="Darner">Darner</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <div class="server-table-wrap">
+                    <table class="server-table" id="server-table">
+                      <caption class="sr-only">Community servers available in the preview</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Server</th>
+                          <th scope="col">Players</th>
+                          <th scope="col">Ping</th>
+                          <th scope="col">Runtime</th>
+                          <th scope="col"><span class="sr-only">Action</span></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr data-runtime="VODKA" data-search="alt:vi official freeroam marina hub vodka eu-west">
+                          <td><span class="server-name">alt:VI Official Freeroam</span><span class="server-sub">Marina Hub &middot; EU-West</span></td>
+                          <td>128/128</td>
+                          <td><span class="ping ping-good">18 ms</span></td>
+                          <td><span class="tag tag-amber">VODKA</span></td>
+                          <td><button class="btn btn-ghost btn-xs connect-btn" type="button" data-server="alt:VI Official Freeroam" data-endpoint="marina.altvi.gg:7788">Connect</button></td>
+                        </tr>
+                        <tr data-runtime="VIctory" data-search="vice coast roleplay downtown victory na-east">
+                          <td><span class="server-name">Vice Coast Roleplay</span><span class="server-sub">Downtown &middot; NA-East</span></td>
+                          <td>96/128</td>
+                          <td><span class="ping ping-good">42 ms</span></td>
+                          <td><span class="tag tag-cyan">VIctory</span></td>
+                          <td><button class="btn btn-ghost btn-xs connect-btn" type="button" data-server="Vice Coast Roleplay" data-endpoint="rp.vicecoast.gg:7788">Connect</button></td>
+                        </tr>
+                        <tr data-runtime="larp" data-search="sunset racing league del perro larp eu-central">
+                          <td><span class="server-name">Sunset Racing League</span><span class="server-sub">Del Perro &middot; EU-Central</span></td>
+                          <td>34/64</td>
+                          <td><span class="ping ping-mid">61 ms</span></td>
+                          <td><span class="tag tag-neutral">larp</span></td>
+                          <td><button class="btn btn-ghost btn-xs connect-btn" type="button" data-server="Sunset Racing League" data-endpoint="race.sunset.gg:7788">Connect</button></td>
+                        </tr>
+                        <tr data-runtime="Darner" data-search="ocean drive customs meet darner na-west">
+                          <td><span class="server-name">Ocean Drive Customs</span><span class="server-sub">Meet &middot; NA-West</span></td>
+                          <td>12/32</td>
+                          <td><span class="ping ping-high">88 ms</span></td>
+                          <td><span class="tag tag-muted">Darner</span></td>
+                          <td><button class="btn btn-ghost btn-xs connect-btn" type="button" data-server="Ocean Drive Customs" data-endpoint="drive.oceandrive.gg:7788">Connect</button></td>
+                        </tr>
+                        <tr data-runtime="VODKA" data-search="little havana deathmatch arena vodka eu-west">
+                          <td><span class="server-name">Little Havana Deathmatch</span><span class="server-sub">Arena &middot; EU-West</span></td>
+                          <td>58/64</td>
+                          <td><span class="ping ping-good">27 ms</span></td>
+                          <td><span class="tag tag-amber">VODKA</span></td>
+                          <td><button class="btn btn-ghost btn-xs connect-btn" type="button" data-server="Little Havana Deathmatch" data-endpoint="dm.littlehavana.gg:7788">Connect</button></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="empty-state" id="server-empty" hidden>No servers match the current filter.</p>
+
+                  <form class="direct-connect" id="direct-connect" novalidate>
+                    <label for="direct-address">Direct connect</label>
+                    <div class="input-row">
+                      <input id="direct-address" name="address" type="text" placeholder="127.0.0.1:7788" autocomplete="off" spellcheck="false" inputmode="url">
+                      <button class="btn btn-secondary btn-sm" type="submit">Connect</button>
+                    </div>
+                    <p class="hint">Default port 7788. Voice uses the same allocation over UDP.</p>
+                  </form>
+                  <p class="panel-status" id="server-status" role="status" aria-live="polite">Preview only - the desktop launcher performs the actual handshake.</p>
+                </div>
+
+                <div class="launcher-panel" role="tabpanel" id="lpanel-setup" aria-labelledby="ltab-setup" tabindex="0" hidden>
+                  <div class="panel-head">
+                    <div>
+                      <span class="mono-label">System check</span>
+                      <strong class="panel-title">Build 1.0.2.1 <span class="dim">/ Windows 11 24H2</span></strong>
+                    </div>
+                    <button class="btn btn-secondary btn-xs" type="button" id="run-diagnostics">Re-run checks</button>
+                  </div>
+
+                  <div class="diag-list" id="diag-list">
+                    <div class="diag-row" data-check="Pagefile">
+                      <span class="diag-code" aria-hidden="true">PF</span>
+                      <div class="diag-body"><strong>Pagefile</strong><span>24 GB, system-managed on NVMe</span></div>
+                      <span class="status status-ok">Pass</span>
+                    </div>
+                    <div class="diag-row" data-check="NVIDIA Shader Cache">
+                      <span class="diag-code" aria-hidden="true">SC</span>
+                      <div class="diag-body"><strong>NVIDIA Shader Cache</strong><span>10 GB, driver default</span></div>
+                      <span class="status status-ok">Pass</span>
+                    </div>
+                    <div class="diag-row" data-check="HAGS">
+                      <span class="diag-code" aria-hidden="true">HW</span>
+                      <div class="diag-body"><strong>Hardware-accelerated scheduling</strong><span>HAGS enabled, reboot not pending</span></div>
+                      <span class="status status-ok">Pass</span>
+                    </div>
+                    <div class="diag-row" data-check="VRAM health">
+                      <span class="diag-code" aria-hidden="true">VR</span>
+                      <div class="diag-body"><strong>VRAM health</strong><span>9.4 / 12 GB in use, no ECC errors</span></div>
+                      <span class="status status-ok">Pass</span>
+                    </div>
+                    <div class="diag-row" data-check="Game build">
+                      <span class="diag-code" aria-hidden="true">GB</span>
+                      <div class="diag-body"><strong>Game build</strong><span>1.0.2.1, MicrosoftGame.config valid</span></div>
+                      <span class="status status-ok">Pass</span>
+                    </div>
+                    <div class="diag-row" data-check="ViceHook signature">
+                      <span class="diag-code" aria-hidden="true">VH</span>
+                      <div class="diag-body"><strong>ViceHook signature</strong><span>SHA-256 verified against the release manifest</span></div>
+                      <span class="status status-ok">Pass</span>
+                    </div>
+                    <div class="diag-row" data-check="Shader prewarm">
+                      <span class="diag-code" aria-hidden="true">SP</span>
+                      <div class="diag-body"><strong>Shader prewarm</strong><span>12,408 pipelines cached, 0 corrupt entries</span></div>
+                      <span class="status status-ok">Pass</span>
+                    </div>
+                  </div>
+
+                  <div class="diag-footer">
+                    <p><strong id="diag-summary">7 checks passed</strong><span id="diag-time">Last run 14:32:08</span></p>
+                    <button class="copy-btn" type="button" id="copy-report">
+                      <svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+                      <span data-copy-label>Copy report</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="launcher-statusbar">
+              <span>Game build 1.0.2.1</span>
+              <span>Profile online-01</span>
+              <span>0 game files shipped</span>
+            </div>
+          </div>
+          <p class="launcher-caption">Preview only. The desktop launcher performs real installs, hash checks, and server handshakes.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="architecture">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-index">01 / Architecture</span>
+          <div class="section-title">
+            <h2>Three projects, one runtime stack.</h2>
+            <p>alt:VI is not a wrapper around a single upstream binary. It pins three projects to one game build and one profile format, then exposes them through a shared launcher and server browser. Each layer can be updated without rebuilding the others.</p>
+          </div>
+        </header>
+
+        <div class="pillars">
+          <article class="pillar" data-accent="amber">
+            <div class="pillar-top">
+              <span class="pillar-label">01 / Compatibility &amp; rendering</span>
+              <span class="pillar-license">GPL-3.0</span>
+            </div>
+            <h3>VODKA</h3>
+            <p class="pillar-sub">D3D12 Xbox Series compatibility layer</p>
+            <p class="pillar-copy">A D3D12 translation layer for the Xbox Series build. VODKA maps GDK resource, pipeline, and swap-chain behavior onto PC D3D12 while keeping the game's frame pacing intact.</p>
+            <dl class="spec-list">
+              <div><dt>API</dt><dd>D3D12 Shader Model 6.6, Enhanced Barriers, Resource Binding Tier 3.</dd></div>
+              <div><dt>Upscaling</dt><dd>DLSS 5 Neural Rendering. MFG-Unlocker exposes native DLSS Frame Generation on RTX 20/30/40/50. FSR and XeSS fallbacks.</dd></div>
+              <div><dt>Input</dt><dd>1:1 raw mouse and keyboard. No smoothing, no acceleration injection, no synthetic dead zones.</dd></div>
+              <div><dt>Display</dt><dd>VI-Ultrawide 21:9 and 32:9, HDR10 calibration, borderless and exclusive fullscreen.</dd></div>
+              <div><dt>Startup</dt><dd>Offline shader prewarm writes a pipeline cache before the first frame is presented.</dd></div>
+              <div><dt>Setup</dt><dd>Pagefile, NVIDIA shader cache, HAGS, and VRAM checks with one-click fixes.</dd></div>
+            </dl>
+            <a class="source-link" href="https://github.com/skuza-oss/vodka" target="_blank" rel="noopener noreferrer">skuza-oss/vodka <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg></a>
+          </article>
+
+          <article class="pillar" data-accent="cyan">
+            <div class="pillar-top">
+              <span class="pillar-label">02 / Multiplayer profiles &amp; freeroam</span>
+              <span class="pillar-license">Upstream</span>
+            </div>
+            <h3>SixM</h3>
+            <p class="pillar-sub">Profiles, freeroam, and updates</p>
+            <p class="pillar-copy">SixM supplies the account and profile layer. Online characters live in a separate profile root, so a crash in freeroam cannot rewrite a story save. The updater verifies every artifact before it is staged.</p>
+            <dl class="spec-list">
+              <div><dt>Isolation</dt><dd>Multiplayer profiles live under <code>%LOCALAPPDATA%\altVI\profiles</code> and never mount the single-player save directory.</dd></div>
+              <div><dt>Updates</dt><dd>Signed manifest plus SHA-256 per file. Partial downloads resume; failed hashes are discarded.</dd></div>
+              <div><dt>Freeroam</dt><dd>SixM Online shared world with session handoff, spawn protection, and server-side vehicle ownership.</dd></div>
+              <div><dt>In-game</dt><dd>F8 opens the vehicle spawn and mod menu. Changes are validated by the server before replication.</dd></div>
+              <div><dt>Hosting</dt><dd>Pterodactyl egg, Windows and Linux binaries, or a local host for LAN testing.</dd></div>
+            </dl>
+            <a class="source-link" href="https://github.com/PlaySixM/launcher" target="_blank" rel="noopener noreferrer">PlaySixM/launcher <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg></a>
+          </article>
+
+          <article class="pillar" data-accent="amber">
+            <div class="pillar-top">
+              <span class="pillar-label">03 / Dedicated servers &amp; scripting</span>
+              <span class="pillar-license">Upstream</span>
+            </div>
+            <h3>VI:MP</h3>
+            <p class="pillar-sub">Dedicated servers and scripting</p>
+            <p class="pillar-copy">VI:MP provides the server runtime and the resource model. If you have written a FiveM resource, the manifest, event names, and ACE model should look familiar. Native coverage is the part that still needs porting.</p>
+            <dl class="spec-list">
+              <div><dt>Resources</dt><dd>fxmanifest.lua, server.cfg, and a resource directory loaded in dependency order.</dd></div>
+              <div><dt>Runtimes</dt><dd>Lua, JavaScript, and C#. Shared events keep the same server/client split as FiveM.</dd></div>
+              <div><dt>Access</dt><dd>ACE principals and allow/deny rules for commands, events, and admin actions.</dd></div>
+              <div><dt>Client</dt><dd>ViceHook ASI loader injects the multiplayer client before the first script tick.</dd></div>
+              <div><dt>Sync</dt><dd>Proximity voice on N, text chat on Enter, player list on F3, passenger sync on G.</dd></div>
+              <div><dt>Backends</dt><dd>VODKA, larp, VIctory, and Darner share one server protocol.</dd></div>
+            </dl>
+            <a class="source-link" href="https://github.com/VI-MP/VI-MP" target="_blank" rel="noopener noreferrer">VI-MP/VI-MP <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg></a>
+          </article>
+        </div>
+
+        <div class="pipeline" role="group" aria-label="Runtime data flow">
+          <div class="pipeline-node"><span class="pipeline-step">01</span><strong>GTA VI 1.0.2.1</strong><span>Xbox Series build</span></div>
+          <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
+          <div class="pipeline-node"><span class="pipeline-step">02</span><strong>ViceHook ASI</strong><span>Injects before script tick</span></div>
+          <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
+          <div class="pipeline-node"><span class="pipeline-step">03</span><strong>Runtime backend</strong><span>VODKA / larp / VIctory / Darner</span></div>
+          <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
+          <div class="pipeline-node"><span class="pipeline-step">04</span><strong>alt:VI core</strong><span>Profiles, input, display</span></div>
+          <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
+          <div class="pipeline-node"><span class="pipeline-step">05</span><strong>VI:MP server</strong><span>Resources and ACE</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="quick-start">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-index">02 / Quick start</span>
+          <div class="section-title">
+            <h2>From download to first spawn in four steps.</h2>
+            <p>The launcher does the file work. You supply the game directory and a server address. The first run creates an isolated online profile; story-mode saves are not opened or modified.</p>
+          </div>
+        </header>
+
+        <ol class="steps">
+          <li class="step">
+            <div class="step-top"><span class="step-number">01</span><span class="step-label">Install</span></div>
+            <h3>Verify SHA-256 and install</h3>
+            <p>Open PowerShell in the download directory and compare the hash with the release page. The portable ZIP uses the same signature.</p>
+            <div class="mini-command">
+              <code id="step-hash">Get-FileHash -Algorithm SHA256 .\altVI-Setup-windows-x64.exe</code>
+              <button class="copy-btn" type="button" data-copy-target="#step-hash" aria-label="Copy SHA-256 command">
+                <svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+                <span data-copy-label>Copy</span>
+              </button>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-top"><span class="step-number">02</span><span class="step-label">Game directory</span></div>
+            <h3>Select the game directory</h3>
+            <p>Point the launcher at the folder that contains both files. Incomplete or modified installs are rejected before a runtime is loaded.</p>
+            <ul class="file-list">
+              <li><code>game_scarlett_master.exe</code></li>
+              <li><code>MicrosoftGame.config</code></li>
+            </ul>
+          </li>
+          <li class="step">
+            <div class="step-top"><span class="step-number">03</span><span class="step-label">Runtimes</span></div>
+            <h3>Auto-fetch runtimes</h3>
+            <p>The launcher resolves the runtime set for build 1.0.2.1, downloads VODKA, Streamline, SDL3, and ViceHook, then verifies each artifact. Existing caches are reused.</p>
+            <ul class="chip-list">
+              <li>VODKA</li><li>Streamline</li><li>SDL3</li><li>ViceHook</li>
+            </ul>
+          </li>
+          <li class="step">
+            <div class="step-top"><span class="step-number">04</span><span class="step-label">Connect</span></div>
+            <h3>Join a server</h3>
+            <p>Pick a server from the browser or direct-connect to host:port. Profiles are created on first join and stay isolated from story mode.</p>
+            <div class="mini-command">
+              <code id="step-connect">connect 127.0.0.1:7788</code>
+              <button class="copy-btn" type="button" data-copy-target="#step-connect" aria-label="Copy direct connect command">
+                <svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+                <span data-copy-label>Copy</span>
+              </button>
+            </div>
+          </li>
+        </ol>
+
+        <div class="hotkeys-panel">
+          <div class="panel-heading">
+            <div><span class="mono-label">Default bindings</span><h3>In-game hotkeys</h3></div>
+            <p class="panel-heading-note">Servers can remap these through the input resource. Bindings apply after the multiplayer client loads.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="hotkey-table">
+              <caption class="sr-only">Default in-game hotkeys</caption>
+              <thead>
+                <tr><th scope="col">Action</th><th scope="col">Key</th><th scope="col">Behavior</th></tr>
+              </thead>
+              <tbody>
+                <tr class="group-row"><th colspan="3" scope="colgroup">Communication and social</th></tr>
+                <tr><td>Text chat</td><td><kbd>Enter</kbd></td><td>Opens server chat. Server commands use the same input line.</td></tr>
+                <tr><td>Proximity voice</td><td><kbd>N</kbd></td><td>Push-to-talk. Range is set by the voice resource, not the client.</td></tr>
+                <tr><td>Player list</td><td><kbd>F3</kbd></td><td>Shows player IDs, ping, runtime, and session state.</td></tr>
+                <tr class="group-row"><th colspan="3" scope="colgroup">Movement and camera</th></tr>
+                <tr><td>Force on-foot</td><td><kbd>F5</kbd></td><td>Detaches from a vehicle and clears a stuck vehicle state.</td></tr>
+                <tr><td>Cursor lock</td><td><kbd>F6</kbd></td><td>Captures or releases the cursor for menus and second-screen use.</td></tr>
+                <tr><td>First-person</td><td><kbd>F7</kbd></td><td>Toggles the first-person camera without opening settings.</td></tr>
+                <tr><td>Borderless</td><td><kbd>Alt</kbd><span class="key-plus">+</span><kbd>Enter</kbd></td><td>Switches display mode without restarting the game.</td></tr>
+                <tr class="group-row"><th colspan="3" scope="colgroup">Vehicle</th></tr>
+                <tr><td>Passenger sync</td><td><kbd>G</kbd></td><td>Moves to the passenger seat and syncs the seat state with the driver.</td></tr>
+                <tr class="group-row"><th colspan="3" scope="colgroup">Tools and diagnostics</th></tr>
+                <tr><td>Mod / spawn menu and console</td><td><kbd>F8</kbd></td><td>Vehicle spawner, mod menu, and the script console. Server-side checks still apply.</td></tr>
+                <tr><td>Performance HUD</td><td><kbd>F9</kbd></td><td>Frame time, GPU load, VRAM, and network statistics.</td></tr>
+                <tr><td>Live graphics / HDR and controls</td><td><kbd>F10</kbd></td><td>Adjust DLSS and MFG, HDR calibration, and input settings without leaving the session.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="server-hosting">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-index">03 / Server hosting</span>
+          <div class="section-title">
+            <h2>FiveM-shaped resources. One default port.</h2>
+            <p>VI:MP reads a FiveM-style <code>server.cfg</code> and loads resources from <code>resources/</code>. The default allocation is TCP 7788 for game traffic and UDP 7788 for proximity voice. Start local, then move the same directory to a dedicated host.</p>
+          </div>
+        </header>
+
+        <div class="code-widget" data-tabs>
+          <div class="code-toolbar">
+            <div class="code-tabs" role="tablist" aria-label="Server configuration examples">
+              <button class="code-tab" type="button" role="tab" id="ctab-cfg" aria-selected="true" aria-controls="cpanel-cfg" tabindex="0">server.cfg</button>
+              <button class="code-tab" type="button" role="tab" id="ctab-manifest" aria-selected="false" aria-controls="cpanel-manifest" tabindex="-1">fxmanifest.lua</button>
+              <button class="code-tab" type="button" role="tab" id="ctab-client" aria-selected="false" aria-controls="cpanel-client" tabindex="-1">client.lua</button>
+            </div>
+            <div class="code-tools">
+              <span class="code-file" id="code-file-label">server.cfg</span>
+              <button class="copy-btn" type="button" data-copy-active="code">
+                <svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+                <span data-copy-label>Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="code-panels">
+            <div class="code-panel" role="tabpanel" id="cpanel-cfg" aria-labelledby="ctab-cfg" tabindex="0">
+<pre><code id="code-cfg"><span class="tok-comment"># alt:VI server configuration</span>
+<span class="tok-comment"># Default allocation: TCP 7788 (game), UDP 7788 (voice)</span>
+
+<span class="tok-key">endpoint</span> 0.0.0.0:<span class="tok-num">7788</span>
+<span class="tok-key">sv_hostname</span> <span class="tok-string">"alt:VI | Marina Hub Freeroam"</span>
+<span class="tok-key">sv_projectName</span> <span class="tok-string">"alt:VI"</span>
+<span class="tok-key">sv_maxclients</span> <span class="tok-num">128</span>
+<span class="tok-key">sv_licenseKey</span> <span class="tok-string">"replace-with-server-key"</span>
+<span class="tok-key">sv_scriptHookAllowed</span> <span class="tok-num">0</span>
+
+<span class="tok-comment"># Resource load order</span>
+<span class="tok-fn">ensure</span> mapmanager
+<span class="tok-fn">ensure</span> chat
+<span class="tok-fn">ensure</span> sessionmanager
+<span class="tok-fn">ensure</span> voice
+<span class="tok-fn">ensure</span> freeroam
+<span class="tok-fn">ensure</span> vehicle-spawner
+
+<span class="tok-comment"># ACE permissions</span>
+<span class="tok-fn">add_ace</span> group.admin command allow
+<span class="tok-fn">add_ace</span> group.moderator command.kick allow
+<span class="tok-fn">add_ace</span> group.moderator command.ban allow
+<span class="tok-fn">add_principal</span> identifier.license:0000000000000000000000000000000000000000 group.admin
+
+<span class="tok-comment"># Voice and sync</span>
+<span class="tok-key">set</span> voice_enableProximity <span class="tok-num">1</span>
+<span class="tok-key">set</span> voice_3d <span class="tok-num">1</span>
+<span class="tok-key">set</span> voice_maxRange <span class="tok-num">24</span>
+<span class="tok-key">set</span> onesync_enabled <span class="tok-num">1</span></code></pre>
+            </div>
+
+            <div class="code-panel" role="tabpanel" id="cpanel-manifest" aria-labelledby="ctab-manifest" tabindex="0" hidden>
+<pre><code id="code-manifest"><span class="tok-comment">-- FiveM-compatible manifest. gta5 resources load through the shim.</span>
+<span class="tok-key">fx_version</span> <span class="tok-string">'cerulean'</span>
+<span class="tok-key">game</span> <span class="tok-string">'gta6'</span>
+<span class="tok-key">name</span> <span class="tok-string">'altvi-vehicle-spawner'</span>
+<span class="tok-key">author</span> <span class="tok-string">'alt:VI community'</span>
+<span class="tok-key">version</span> <span class="tok-string">'0.1.0'</span>
+<span class="tok-key">description</span> <span class="tok-string">'ACE-gated shared vehicle spawner for alt:VI servers.'</span>
+
+<span class="tok-key">shared_scripts</span> {
+  <span class="tok-string">'shared/config.lua'</span>
+}
+
+<span class="tok-key">client_scripts</span> {
+  <span class="tok-string">'client.lua'</span>
+}
+
+<span class="tok-key">server_scripts</span> {
+  <span class="tok-string">'server.lua'</span>
+}
+
+<span class="tok-key">dependencies</span> {
+  <span class="tok-string">'altvi-core'</span>
+}</code></pre>
+            </div>
+
+            <div class="code-panel" role="tabpanel" id="cpanel-client" aria-labelledby="ctab-client" tabindex="0" hidden>
+<pre><code id="code-client"><span class="tok-comment">-- Shared vehicle spawn: client request, server validation, registration.</span>
+<span class="tok-key">local</span> lastSpawn = <span class="tok-num">0</span>
+<span class="tok-key">local</span> cooldown = <span class="tok-num">1500</span>
+
+<span class="tok-key">local function</span> <span class="tok-fn">loadModel</span>(model)
+  <span class="tok-fn">RequestModel</span>(model)
+  <span class="tok-key">local</span> deadline = <span class="tok-fn">GetGameTimer</span>() + <span class="tok-num">5000</span>
+
+  <span class="tok-key">while not</span> <span class="tok-fn">HasModelLoaded</span>(model) <span class="tok-key">do</span>
+    <span class="tok-key">if</span> <span class="tok-fn">GetGameTimer</span>() &gt; deadline <span class="tok-key">then</span>
+      <span class="tok-key">return false</span>
+    <span class="tok-key">end</span>
+    <span class="tok-fn">Wait</span>(<span class="tok-num">0</span>)
+  <span class="tok-key">end</span>
+  <span class="tok-key">return true</span>
+<span class="tok-key">end</span>
+
+<span class="tok-fn">RegisterNetEvent</span>(<span class="tok-string">'altvi:vehicle:spawnShared'</span>, <span class="tok-key">function</span>(model, x, y, z, heading)
+  <span class="tok-key">if</span> <span class="tok-fn">GetGameTimer</span>() - lastSpawn &lt; cooldown <span class="tok-key">then return end</span>
+  <span class="tok-key">if not</span> <span class="tok-fn">loadModel</span>(model) <span class="tok-key">then return end</span>
+
+  <span class="tok-key">local</span> vehicle = <span class="tok-fn">CreateVehicle</span>(model, x, y, z, heading, <span class="tok-key">true</span>, <span class="tok-key">false</span>)
+  <span class="tok-fn">SetVehicleOnGroundProperly</span>(vehicle)
+  <span class="tok-fn">SetModelAsNoLongerNeeded</span>(model)
+  lastSpawn = <span class="tok-fn">GetGameTimer</span>()
+
+  <span class="tok-fn">TriggerServerEvent</span>(<span class="tok-string">'altvi:vehicle:register'</span>, <span class="tok-fn">NetworkGetNetworkIdFromEntity</span>(vehicle))
+<span class="tok-key">end</span>)
+
+<span class="tok-fn">RegisterCommand</span>(<span class="tok-string">'car'</span>, <span class="tok-key">function</span>(_, args)
+  <span class="tok-key">local</span> model = args[<span class="tok-num">1</span>] <span class="tok-key">or</span> <span class="tok-string">'adder'</span>
+  <span class="tok-fn">TriggerServerEvent</span>(<span class="tok-string">'altvi:vehicle:request'</span>, model)
+<span class="tok-key">end</span>, <span class="tok-key">false</span>)</code></pre>
+            </div>
+          </div>
+
+          <div class="code-footer">
+            <span>Default allocation: TCP 7788 / UDP 7788</span>
+            <span>FiveM-compatible subset &middot; Lua / JS / C#</span>
+          </div>
+        </div>
+
+        <div class="deploy-grid">
+          <article class="deploy-card">
+            <span class="mono-label">Option 01</span>
+            <h3>Local host</h3>
+            <p>Run the server on the same machine for LAN testing. Loopback needs no port forwarding; open TCP and UDP 7788 in the Windows firewall for other machines.</p>
+            <div class="mini-command">
+              <code id="deploy-local">.\altvi-server.exe +exec server.cfg</code>
+              <button class="copy-btn" type="button" data-copy-target="#deploy-local" aria-label="Copy local host command">
+                <svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+                <span data-copy-label>Copy</span>
+              </button>
+            </div>
+            <p class="deploy-note">Direct connect: 127.0.0.1:7788</p>
+          </article>
+
+          <article class="deploy-card">
+            <span class="mono-label">Option 02</span>
+            <h3>Windows / Linux binary</h3>
+            <p>Windows and Linux x64 builds ship with the same resource directory. Run the binary under a service manager and keep the console attached for <code>status</code> and <code>quit</code>.</p>
+            <div class="mini-command">
+              <code id="deploy-linux">./altvi-server +exec server.cfg</code>
+              <button class="copy-btn" type="button" data-copy-target="#deploy-linux" aria-label="Copy dedicated server command">
+                <svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+                <span data-copy-label>Copy</span>
+              </button>
+            </div>
+            <p class="deploy-note">Restart on failure. Keep the resource directory read-only after deploy.</p>
+          </article>
+
+          <article class="deploy-card">
+            <span class="mono-label">Option 03</span>
+            <h3>Pterodactyl egg</h3>
+            <p>Import the alt:VI egg, allocate 7788 TCP and UDP, and let the installer pull the pinned server build. The egg exposes the port and player cap as variables.</p>
+            <div class="mini-command">
+              <code id="deploy-egg">PORT=7788 MAX_CLIENTS=128</code>
+              <button class="copy-btn" type="button" data-copy-target="#deploy-egg" aria-label="Copy Pterodactyl variables">
+                <svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+                <span data-copy-label>Copy</span>
+              </button>
+            </div>
+            <p class="deploy-note">Egg template is maintained in the VI:MP repository.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="requirements">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-index">04 / Requirements</span>
+          <div class="section-title">
+            <h2>What the runtime actually needs.</h2>
+            <p>The compatibility core is stricter than the game's published PC baseline. These are the checks the launcher runs before it offers a launch button. Unsupported configurations are blocked with a reason, not a generic error.</p>
+          </div>
+        </header>
+
+        <div class="req-grid">
+          <article class="req-card">
+            <div class="req-head"><span class="req-label">OS</span><span class="req-state">Supported</span></div>
+            <h3>Windows 10 / 11 x64</h3>
+            <ul>
+              <li>Windows 10 version 1809 or newer, or Windows 11.</li>
+              <li>Windows Server 2019+ for dedicated hosts.</li>
+              <li>Linux is experimental: Proton or umu for the game, WebKitGTK 4.1 for the launcher UI.</li>
+              <li>Native Linux x64 binaries are available for servers only.</li>
+            </ul>
+            <p class="req-note">The launcher is Windows-first. Linux desktop support is tracked as experimental and may break between builds.</p>
+          </article>
+
+          <article class="req-card">
+            <div class="req-head"><span class="req-label">CPU</span><span class="req-state">Required</span></div>
+            <h3>x86-64-v3 with AVX2</h3>
+            <ul>
+              <li>x86-64-v3 microarchitecture level.</li>
+              <li>AVX2 is required. AVX-512 is optional and not used by default.</li>
+              <li>6 cores / 12 threads recommended for freeroam.</li>
+              <li>16 GB RAM minimum; 32 GB recommended for 4K with MFG.</li>
+            </ul>
+            <p class="req-note">Older x86-64-v2 CPUs are rejected by the runtime loader. There is no software fallback for AVX2.</p>
+          </article>
+
+          <article class="req-card">
+            <div class="req-head"><span class="req-label">GPU</span><span class="req-state">Strict</span></div>
+            <h3>D3D12 feature level</h3>
+            <ul>
+              <li>Shader Model 6.6 and Enhanced Barriers.</li>
+              <li>Resource Binding Tier 3 and 32-lane wave operations.</li>
+              <li>NVIDIA RTX 20/30/40/50 recommended for DLSS 5 and MFG.</li>
+              <li>AMD RDNA 2+ is experimental with FSR. Intel Arc uses XeSS.</li>
+              <li>8 GB VRAM minimum at 1080p; 12 GB for 1440p ultrawide.</li>
+            </ul>
+            <p class="req-note">Feature availability depends on the selected runtime and the title's upscaler integration. MFG requires a supported NVIDIA driver.</p>
+          </article>
+
+          <article class="req-card">
+            <div class="req-head"><span class="req-label">Game build</span><span class="req-state">Pinned</span></div>
+            <h3>GTA VI 1.0.2.1</h3>
+            <ul>
+              <li>Xbox Series build 1.0.2.1 only.</li>
+              <li>Directory must contain <code>game_scarlett_master.exe</code> and <code>MicrosoftGame.config</code>.</li>
+              <li>No game files, assets, or proprietary SDKs are distributed.</li>
+              <li>Other builds are rejected until the runtime manifest is updated.</li>
+            </ul>
+            <p class="req-note">You must own the game. alt:VI does not provide a license, a bypass, or a download for the title.</p>
+          </article>
+        </div>
+
+        <ul class="req-strip" aria-label="Additional requirements">
+          <li><strong>Storage</strong>120 GB free NVMe space</li>
+          <li><strong>Network</strong>25 Mbps down / 5 Mbps up</li>
+          <li><strong>Runtime</strong>Visual C++ 2015-2022 x64</li>
+          <li><strong>Optional</strong>Defender exclusion after hash verification</li>
+        </ul>
+
+        <div class="matrix-panel">
+          <div class="panel-heading">
+            <div><span class="mono-label">Renderer support</span><h3>Upscaling and frame generation</h3></div>
+            <p class="panel-heading-note">Matrix reflects the current alpha manifest. Older GPUs fall back to FSR or native rendering.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="matrix-table">
+              <caption class="sr-only">GPU upscaling and frame generation support</caption>
+              <thead>
+                <tr><th scope="col">GPU family</th><th scope="col">Upscaling</th><th scope="col">Frame generation</th><th scope="col">Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>NVIDIA RTX 20 / 30 / 40 / 50</td><td>DLSS 5</td><td>MFG 2x / 3x / 4x</td><td><span class="status status-ok">Recommended</span></td></tr>
+                <tr><td>NVIDIA GTX 10 series</td><td>FSR 2 / 3</td><td>Not available</td><td><span class="status status-neutral">Supported</span></td></tr>
+                <tr><td>AMD RDNA 2 and newer</td><td>FSR 2 / 3</td><td>Not available</td><td><span class="status status-warn">Experimental</span></td></tr>
+                <tr><td>Intel Arc</td><td>XeSS</td><td>Not available</td><td><span class="status status-warn">Experimental</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p class="unsupported"><strong>Not supported:</strong> Windows 7 / 8.1, 32-bit hosts, native ARM64, GPUs below Resource Binding Tier 3, and any game build other than 1.0.2.1.</p>
+      </div>
+    </section>
+    <section class="section" id="faq">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-index">05 / FAQ</span>
+          <div class="section-title">
+            <h2>Questions we get before the first launch.</h2>
+            <p>Short answers, with the parts that usually cause support tickets called out directly. If something is still unclear, open an issue in the repository that owns the failing layer.</p>
+          </div>
+        </header>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button class="faq-trigger" type="button" id="faq-trigger-1" aria-expanded="false" aria-controls="faq-1">
+                <span>Will alt:VI touch my story-mode saves?</span>
+                <svg class="faq-icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-1" role="region" aria-labelledby="faq-trigger-1" hidden>
+              <p>No. Multiplayer profiles live under <code>%LOCALAPPDATA%\altVI\profiles</code>. The launcher never mounts the single-player save directory, and deleting an online profile only removes that profile folder. Keep a separate backup of story saves if you also mod single-player.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button class="faq-trigger" type="button" id="faq-trigger-2" aria-expanded="false" aria-controls="faq-2">
+                <span>Which runtimes can I use?</span>
+                <svg class="faq-icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-2" role="region" aria-labelledby="faq-trigger-2" hidden>
+              <p>VODKA is the default and the only runtime with the full DLSS 5 and MFG path. larp and VIctory are supported alternatives with different hook and overlay behavior. Darner is experimental and ships behind a warning; do not use it for competitive play yet.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button class="faq-trigger" type="button" id="faq-trigger-3" aria-expanded="false" aria-controls="faq-3">
+                <span>Why does Windows Defender flag ViceHook?</span>
+                <svg class="faq-icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-3" role="region" aria-labelledby="faq-trigger-3" hidden>
+              <p>ViceHook is an ASI loader that injects into the game process, which is the same behavior a DLL injector has. Builds are signed and published with SHA-256 hashes. Verify the hash, keep real-time protection on, and submit the file to Microsoft if it is quarantined. Do not disable Defender globally or add a broad folder exclusion.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button class="faq-trigger" type="button" id="faq-trigger-4" aria-expanded="false" aria-controls="faq-4">
+                <span>Can I port existing FiveM resources?</span>
+                <svg class="faq-icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-4" role="region" aria-labelledby="faq-trigger-4" hidden>
+              <p>Most resource layouts work: <code>fxmanifest.lua</code>, <code>server.cfg</code>, Lua, JavaScript, C# scripts, and ACE rules. Native calls need coverage; check the compatibility table in the VI:MP repository before porting a large gamemode. SQL-backed resources need the alt:VI database adapter instead of oxmysql.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button class="faq-trigger" type="button" id="faq-trigger-5" aria-expanded="false" aria-controls="faq-5">
+                <span>Does alt:VI include GTA VI?</span>
+                <svg class="faq-icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-5" role="region" aria-labelledby="faq-trigger-5" hidden>
+              <p>No. You need your own copy of the Xbox Series build 1.0.2.1. The installer contains the launcher, runtimes, and compatibility shims only. There is no game download, no license key, and no DRM bypass in this project.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button class="faq-trigger" type="button" id="faq-trigger-6" aria-expanded="false" aria-controls="faq-6">
+                <span>Is Linux supported?</span>
+                <svg class="faq-icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-6" role="region" aria-labelledby="faq-trigger-6" hidden>
+              <p>Servers: yes, native x64 binaries. Desktop: experimental through Proton or umu with WebKitGTK 4.1 for the launcher UI. Expect rough edges in the embedded WebView, and expect some ASI-based resources not to load. There is no official Linux desktop support yet.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button class="faq-trigger" type="button" id="faq-trigger-7" aria-expanded="false" aria-controls="faq-7">
+                <span>Where do I report a crash or a broken resource?</span>
+                <svg class="faq-icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-7" role="region" aria-labelledby="faq-trigger-7" hidden>
+              <p>Open an issue in the repository that owns the failing layer: VODKA for rendering and input, SixM for profiles and freeroam, VI:MP for servers and resources. Include the launcher log, selected runtime, GPU driver version, and game build. A screenshot alone is not enough to reproduce a crash.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button class="faq-trigger" type="button" id="faq-trigger-8" aria-expanded="false" aria-controls="faq-8">
+                <span>Does the launcher collect telemetry?</span>
+                <svg class="faq-icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-8" role="region" aria-labelledby="faq-trigger-8" hidden>
+              <p>No analytics, no account requirement, and no background updater. The launcher checks the release manifest when you ask it to and writes logs locally. Crash reports are only uploaded if you attach them to a GitHub issue yourself.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" id="colophon">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="alt:VI home">alt<span class="brand-colon">:</span>VI</a>
+          <p>A PC multiplayer platform and unified launcher for the GTA VI Xbox Series build. Built from open-source components, shipped without game files.</p>
+          <span class="footer-badge">v0.1.0-alpha &middot; Windows x64</span>
+        </div>
+
+        <div class="footer-col">
+          <h2>Platform</h2>
+          <ul>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#launcher">Launcher preview</a></li>
+            <li><a href="#quick-start">Quick start</a></li>
+            <li><a href="#server-hosting">Server hosting</a></li>
+            <li><a href="#requirements">Requirements</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2>Upstream</h2>
+          <ul>
+            <li><a href="https://github.com/skuza-oss/vodka" target="_blank" rel="noopener noreferrer">skuza-oss/vodka</a></li>
+            <li><a href="https://github.com/PlaySixM/launcher" target="_blank" rel="noopener noreferrer">PlaySixM/launcher</a></li>
+            <li><a href="https://github.com/VI-MP/VI-MP" target="_blank" rel="noopener noreferrer">VI-MP/VI-MP</a></li>
+            <li><span>larp</span></li>
+            <li><span>ViceHook</span></li>
+            <li><span>VI-Ultrawide</span></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2>Project</h2>
+          <ul>
+            <li><a href="https://github.com/alt-VI" target="_blank" rel="noopener noreferrer">GitHub organization</a></li>
+            <li><a href="https://github.com/alt-VI/alt-VI.github.io" target="_blank" rel="noopener noreferrer">Site source</a></li>
+            <li><a href="https://github.com/alt-VI/alt-VI.github.io/issues" target="_blank" rel="noopener noreferrer">Report an issue</a></li>
+            <li><a href="https://github.com/alt-VI/alt-VI.github.io/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a></li>
+            <li><a href="LICENSE">License (GPL-3.0)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="attribution">
+        <p><strong>Open-source attribution.</strong> alt:VI builds on <a href="https://github.com/skuza-oss/vodka" target="_blank" rel="noopener noreferrer">skuza-oss/vodka</a> (GPL-3.0), <a href="https://github.com/PlaySixM/launcher" target="_blank" rel="noopener noreferrer">PlaySixM/launcher</a>, <a href="https://github.com/VI-MP/VI-MP" target="_blank" rel="noopener noreferrer">VI-MP/VI-MP</a>, larp, ViceHook, and VI-Ultrawide (GPL-3.0 / MPL-2.0). Component licenses are retained in their respective source trees and release archives.</p>
+        <p><strong>Non-affiliation.</strong> alt:VI is an independent community project. It is not affiliated with, endorsed by, or sponsored by Rockstar Games or Take-Two Interactive. Grand Theft Auto, GTA, and related marks are trademarks of their respective owners. No game assets are hosted or distributed here.</p>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="year">2026</span> alt:VI contributors. Site source licensed under GPL-3.0.</p>
+        <p>No cookies. No analytics. No game files.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="copy-status" class="sr-only" role="status" aria-live="polite"></div>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
